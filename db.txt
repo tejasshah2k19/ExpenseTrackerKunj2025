@@ -1,0 +1,17 @@
+create database exptrackerkunj2025;
+
+use exptrackerkunj2025;
+
+
+create table users(
+	userId int primary key auto_increment,
+	firstName varchar(20),
+	lastame varchar(20),
+	gender varchar(6),
+	email varchar(30),
+	password varchar(20),
+	active boolean,
+	createdAt date,
+	bornYear varchar(20),
+	role varchar(20)
+);
