@@ -15,3 +15,33 @@ create table users(
 	bornYear varchar(20),
 	role varchar(20)
 );
+
+
+
+jsp
+servlet 
+scriptlet , expression , declaration 
+ 
+jdbc 
+
+life cycle of servlet 
+servlet vs jsp
+
+implicit of object of jsp 
+
+
+inclusion 
+
+filter 
+listener 
+
+session
+cookie
+page directive 
+include directive 
+jstl 
+
+
+
+
+
