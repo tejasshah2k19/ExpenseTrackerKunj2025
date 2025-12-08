@@ -8,6 +8,7 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
 import com.bean.UserBean;
 import com.dao.UserDao;
@@ -31,10 +32,16 @@ public class LoginServlet extends HttpServlet {
 			RequestDispatcher rd = request.getRequestDispatcher("Login.jsp");
 			rd.forward(request, response);
 		}else {
+			HttpSession session = request.getSession(); 
+			
+			session.setAttribute("user", userBean);
+			
 			if(userBean.getRole().equals("ADMIN")) {
 				//admin page
+				response.sendRedirect("AdminDashboard.jsp");
 			}else if(userBean.getRole().equals("USER")) {
 				//home page
+				response.sendRedirect("UserHome.jsp");
 			}
 		}
 		

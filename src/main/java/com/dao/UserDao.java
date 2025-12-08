@@ -3,6 +3,7 @@ package com.dao;
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.time.LocalDate;
 
 import com.bean.UserBean;
@@ -37,8 +38,32 @@ public class UserDao {
 	}
 
 	public UserBean authenticate(String email, String password) {
+		String query = "select * from users where email = ? and password = ? ";
+
+		try {
+			Connection con = DbConnection.getConnection(); 
+			PreparedStatement pstmt = con.prepareStatement(query);
+			pstmt.setString(1, email);
+			pstmt.setString(2, password);
+			
+			ResultSet rs =  pstmt.executeQuery();
+			
+			if(rs.next()) {
+				UserBean userBean = new UserBean();
+				userBean.setFirstName(rs.getString("firstName"));
+				userBean.setLastName(rs.getString("lastName"));
+				userBean.setRole(rs.getString("role"));
+				userBean.setEmail(rs.getString("email"));
+				userBean.setUserId(rs.getInt("userId"));
+				return userBean;
+			}
+			
+		
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+
 		return null;
 	}
-	
-	
+
 }
