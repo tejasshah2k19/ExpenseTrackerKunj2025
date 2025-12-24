@@ -1,0 +1,139 @@
+MVC - model view controller 
+
+
+webapp -> 
+bean  temp data 
+dao   database 
+controller 
+
+----------------------------------------------------------
+
+
+how to create servlet? 
+
+1) class extends HttpServlet 
+2) override -> service()
+3) url -> @WebServlet [web.xml]
+
+
+Servlet - interface
+GenericServlet - class 
+HttpServlet - class 
+
+
+where to create serlvet?
+inside controller
+
+
+project -> jar / lib -> connect ->
+servlet : servlet-api.jar 
+we have already inside tomcat/lib/ 
+
+
+project -> right click -> properties -> click -> java build path -> click ->
+libraries tab -> add external jar button -> click -> browse apache tomcat /lib / servlet-api.jar ->
+open -> order and exports tab -> click -> select all button -> apply and close 
+
+
+  
+
+
+form -> method -> get -> data pass -> url 
+	method -> post -> data pass -> hidden 
+	
+----------------------------------------------------------
+name -> attribute -> 
+
+form -> url -> data -> 
+
+<form action="" method="post" >
+
+</form> 
+
+
+SignupServlet-> request 
+	service(request,response)
+	
+	request->parameter-> fname ,lname,email,pass
+	String fname =	request.getParameter("fname");
+	
+	
+
+
+
+
+
+
+
+
+
+	
+	
+	
+
+------------------------------------------------------------------------
+
+jsp -> java server pages 
+		java servlet pages 
+	
+jsp -> HTML + java 
+
+by default everything is html 
+
+
+then how to write java code in jsp ? 
+		1) scriptlet    <% %>  -> you can write any java logic 
+		2) expression   <%= %> -> this will use to print any java stuff 
+ 		3) declaration  <%!  %>  
+		
+------------------------------------------------------------------------
+
+
+StudentSignup.jsp ->
+	FirstName 
+	LastName
+	Email 
+	Password 
+	Gender 
+	Hobby 
+	City 
+			[ Submit ] 
+
+StudentSignupServlet ->
+		form data read
+		next jsp -> 
+			print all input 
+						FirstName : XXXX 
+						LastName  : XXXX 
+						Email     : XXXX 
+						Password  : XXXX 
+------------------------------------------------------------------------
+	Validation 
+	
+	1) required 
+	2) length
+	3) regex - pattern
+	4) comparison 
+	
+	
+	
+	
+	
+	
+							 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
